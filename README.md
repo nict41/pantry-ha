@@ -7,6 +7,8 @@ Receives your food list from the Pantry Android app and turns it into Home
 Assistant sensors and events. What you do with them is up to you: dashboards,
 reminders, a morning briefing.
 
+![A Home Assistant dashboard with the Pantry sensors and a list of what to eat first](https://raw.githubusercontent.com/nict41/pantry-ha/main/docs/dashboard.webp)
+
 The link is one way. The app pushes to Home Assistant, and Home Assistant never
 changes anything in the app.
 
@@ -21,7 +23,7 @@ changes anything in the app.
 - [HACS](https://hacs.xyz/), for the install steps below
 - The Pantry app, or another sender that uses the [push format](docs/PAYLOAD.md)
 
-## Install
+## Installation
 
 1. In HACS, open the three-dot menu, choose **Custom repositories**, and add
    `https://github.com/nict41/pantry-ha` with type **Integration**.
@@ -64,7 +66,24 @@ Nothing fires for the first sync, so setting up doesn't announce your whole pant
 | `pantry_item_removed` | An item has gone from the list, whether eaten, binned or deleted | The item |
 | `pantry_item_status_changed` | An item's status changes | The item, `old_status`, `new_status` |
 
-## Example
+## Examples
+
+### Eat first list
+
+A Markdown card with the items that have a date, soonest first, as in the picture above:
+
+```yaml
+type: markdown
+content: |
+  | Item | Where | Days left |
+  |:--|:--|--:|
+  {% for i in state_attr('sensor.pantry_items', 'items')
+     | selectattr('days_left', 'number') | sort(attribute='days_left') | list -%}
+  | {{ i.name }} | {{ (i.location or '') | title }} | {{ 'Expired' if i.days_left < 0 else i.days_left }} |
+  {% endfor %}
+```
+
+### Out of date alert
 
 ```yaml
 automation:
