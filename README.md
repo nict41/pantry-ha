@@ -1,11 +1,25 @@
 # Pantry for Home Assistant
 
+[![HACS custom repository](https://img.shields.io/badge/HACS-Custom-41BDF5.svg)](https://github.com/hacs/integration)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+
 Receives your food list from the Pantry Android app and turns it into Home
 Assistant sensors and events. What you do with them is up to you: dashboards,
 reminders, a morning briefing.
 
 The link is one way. The app pushes to Home Assistant, and Home Assistant never
 changes anything in the app.
+
+> [!IMPORTANT]
+> The Pantry Android app is not publicly available yet, and this integration
+> does nothing without something to push to it. The [push format](docs/PAYLOAD.md)
+> is documented, so you can also send a list from your own app or script.
+
+## Requirements
+
+- Home Assistant 2026.10.0 or newer
+- [HACS](https://hacs.xyz/), for the install steps below
+- The Pantry app, or another sender that uses the [push format](docs/PAYLOAD.md)
 
 ## Install
 
@@ -65,3 +79,32 @@ automation:
         data:
           message: "{{ trigger.event.data.name }} has gone out of date"
 ```
+
+## Troubleshooting
+
+**The sensors don't update.** Check `sensor.pantry_last_sync`. If it's old, the
+app isn't reaching Home Assistant. In the phone's browser, open the first part
+of the link (everything before `/api`) to check that Home Assistant loads, then
+press **Sync now** in the app.
+
+**The link starts with `/api/webhook/`.** Home Assistant doesn't know its own
+address. Set it under **Settings > System > Network**, then open **Configure**
+on the integration to see the full link.
+
+**The app syncs at home but not when you're out.** The link uses an address that
+only works on your home network. It needs one that is reachable from outside.
+
+## Privacy
+
+The integration makes no outside connections. Your list is stored in Home
+Assistant, and the full list is also in the attributes of `sensor.pantry_items`,
+so anyone who can see that sensor can see it.
+
+## Support
+
+Found a bug or have an idea? Open an
+[issue](https://github.com/nict41/pantry-ha/issues). Don't include your link.
+
+## License
+
+[MIT](LICENSE)
