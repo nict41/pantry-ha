@@ -124,6 +124,8 @@ so anyone who can see that sensor can see it.
 Found a bug or have an idea? Open an
 [issue](https://github.com/nict41/pantry-ha/issues). Don't include your link.
 
+To help with code or docs, see [CONTRIBUTING.md](CONTRIBUTING.md).
+
 ## License
 
 [MIT](LICENSE)

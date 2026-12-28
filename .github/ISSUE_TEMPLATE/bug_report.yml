@@ -1,0 +1,41 @@
+name: Bug report
+description: The integration does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Don't include your sync link.** Anyone who has it can write to your pantry list.
+
+  - type: input
+    id: ha
+    attributes:
+      label: Home Assistant version
+      placeholder: "2026.12.3"
+    validations:
+      required: true
+
+  - type: input
+    id: app
+    attributes:
+      label: App version
+      description: Shown in the Android app's settings.
+
+  - type: textarea
+    id: what
+    attributes:
+      label: "What happened, and what did you expect?"
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log
+      description: Lines that mention `pantry`, from **Settings > System > Logs**. Remove your sync link first.
+      render: text
