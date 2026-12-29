@@ -24,7 +24,7 @@ Every pull request runs them, along with the HACS and hassfest checks.
 Changes to what the app sends must stay compatible with older versions of the
 app, because the two are updated separately.
 
-## Licence
+## License
 
 By contributing you agree that your work is released under the
 [MIT License](LICENSE).
