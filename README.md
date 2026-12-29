@@ -113,6 +113,14 @@ on the integration to see the full link.
 **The app syncs at home but not when you're out.** The link uses an address that
 only works on your home network. It needs one that is reachable from outside.
 
+## Updating and removing
+
+HACS shows new versions under **Settings**. After an update, restart Home Assistant.
+
+To remove the integration, delete **Pantry** under **Settings > Devices & services**.
+This also deletes the stored list and stops the link from working. Then remove the
+download in HACS and restart Home Assistant. Your list in the app is not affected.
+
 ## Privacy
 
 The integration makes no outside connections. Your list is stored in Home
