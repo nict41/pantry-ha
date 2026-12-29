@@ -4,6 +4,11 @@ The Pantry Android app sends the whole current list to the integration's webhook
 HA never sends anything back except the reply below. There are no deltas, so a
 missed push is repaired by the next one.
 
+- [Request](#request)
+- [Status](#status)
+- [Reply](#reply)
+- [Trying it](#trying-it)
+
 ## Request
 
 `POST <webhook url>` with `Content-Type: application/json`.
@@ -79,5 +84,28 @@ sync as delivered only when the JSON body has `"ok": true`.
 | `schema` isn't 1 | 400 | `{"ok": false, "error": "unsupported_schema"}` |
 
 `manual` always applies, so the app's sync button recovers from a stored
-sequence that is too high, such as after a wrong phone clock. In the
-`applied: false` row, `items` is the stored count.
+sequence that is too high, such as after a wrong phone clock. `items` in the reply
+is the number of items Home Assistant now holds.
+
+## Trying it
+
+This replaces the stored list with one item. Put your own link in place of the
+address:
+
+```bash
+curl -X POST "http://homeassistant.local:8123/api/webhook/YOUR_LINK" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "schema": 1,
+    "sequence": 1,
+    "sent_at": "2026-11-01T18:00:00Z",
+    "reason": "manual",
+    "notify_days_before": 3,
+    "items": [
+      {"id": "test-1", "name": "Milk", "count": 1, "location": "fridge", "expiry_date": "2026-11-02"}
+    ]
+  }'
+```
+
+It uses `manual`, so it applies whatever `sequence` was sent before, and the low
+`sequence` means the app's next sync replaces it.

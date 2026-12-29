@@ -17,6 +17,18 @@ changes anything in the app.
 > does nothing without something to push to it. The [push format](docs/PAYLOAD.md)
 > is documented, so you can also send a list from your own app or script.
 
+## Contents
+
+- [Requirements](#requirements)
+- [Installation](#installation)
+- [Entities](#entities)
+- [Events](#events)
+- [Examples](#examples)
+- [Troubleshooting](#troubleshooting)
+- [Updating and removing](#updating-and-removing)
+- [Privacy](#privacy)
+- [Support](#support)
+
 ## Requirements
 
 - Home Assistant 2026.10.0 or newer
@@ -31,6 +43,8 @@ changes anything in the app.
 3. Go to **Settings > Devices & services > Add integration > Pantry**.
 4. Copy the link it shows into the Pantry app under **Settings > Home Assistant**,
    then press **Sync now**.
+
+You can add Pantry once, so it holds one list.
 
 **Configure** on the integration shows the link again. Treat it like a password:
 anyone who has it can replace your list.
@@ -51,7 +65,8 @@ home it needs to use an address that works from outside.
 
 Each entry in `items` on `sensor.pantry_items` has the fields in
 [the push format](docs/PAYLOAD.md), plus `status` (`ok`, `expiring_soon`,
-`expired`, `unknown` or `frozen`) and `days_left`.
+`expired`, `unknown` or `frozen`) and `days_left`. The recorder doesn't keep the
+`items` list in history, so a long list won't fill your database.
 
 Statuses and days left update at midnight on their own, so they stay right if
 your phone is off. Items added or finished while it's off appear at its next sync.
@@ -105,6 +120,9 @@ automation:
 app isn't reaching Home Assistant. In the phone's browser, open the first part
 of the link (everything before `/api`) to check that Home Assistant loads, then
 press **Sync now** in the app.
+
+**You want to know whether the link works without the app.** Send a test list from a
+computer, as shown in [Trying it](docs/PAYLOAD.md#trying-it).
 
 **The link starts with `/api/webhook/`.** Home Assistant doesn't know its own
 address. Set it under **Settings > System > Network**, then open **Configure**
